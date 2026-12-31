@@ -1,6 +1,19 @@
+<div align="center">
+
+<img src=".github/assets/logo.png" alt="Bountixx logo" width="145" />
+
 # Bountixx Rush SDK
 
+Shared rules, fingerprints and result checks for Community Rush, with no runtime dependencies.
+
 [![CI](https://github.com/BOUNTIXX/bountixx-rush-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/BOUNTIXX/bountixx-rush-sdk/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![Stellar Testnet](https://img.shields.io/badge/Stellar-Testnet_only-7C5CFF.svg)](https://github.com/BOUNTIXX/bountixx-rush-contracts/blob/main/docs/TESTNET_RELEASE_2026-12-31.md)
+[![Telegram](https://img.shields.io/badge/Telegram-@cjstixx12-26A5E4.svg)](https://t.me/cjstixx12)
+
+<a href="https://github.com/BOUNTIXX/bountixx-app">App</a> · <a href="https://github.com/BOUNTIXX/bountixx-rush-contracts">Contracts</a> · <b>SDK</b> · <a href="https://github.com/BOUNTIXX/bountixx-rush-verifier">Verifier</a> · <a href="https://github.com/BOUNTIXX/bountixx-app/blob/main/docs/SUMMARY.md">Guide</a>
+
+</div>
 
 One small TypeScript package that lets the Bountixx app, its verifier and any other
 site agree on the rules of a Community Rush, check who won, and see whether the prize
@@ -53,6 +66,9 @@ A valid signature proves that the authorized verifier stands behind a result, an
 that nobody changed it afterwards. It does not prove that the scoring itself was
 right. Please say so wherever you show a result.
 
+The [app README](https://github.com/BOUNTIXX/bountixx-app#how-the-parts-connect) has a picture of how the four
+repositories connect.
+
 ## The other repositories
 
 | Repository | What it does |
@@ -62,4 +78,25 @@ right. Please say so wherever you show a result.
 | [bountixx-rush-verifier](https://github.com/BOUNTIXX/bountixx-rush-verifier) | Signs the result and tells the vault to pay |
 | [bountixx-rush-sdk](https://github.com/BOUNTIXX/bountixx-rush-sdk) | Shared types, hashing and checks for all three, and for other sites |
 
-Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed.
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first, then pick an open issue. Ask on the issue
+before starting if anything is unclear. Everyone follows the
+[code of conduct](CODE_OF_CONDUCT.md).
+
+## Maintainer
+
+| Name | GitHub | Contact |
+| --- | --- | --- |
+| cjay | [@Cjay-Cyber-2](https://github.com/Cjay-Cyber-2) | Telegram [@cjstixx12](https://t.me/cjstixx12) |
+
+[![Contributors](https://contrib.rocks/image?repo=BOUNTIXX/bountixx-rush-sdk)](https://github.com/BOUNTIXX/bountixx-rush-sdk/graphs/contributors)
+
+## Security
+
+Not audited, and Stellar Testnet only. Report a problem privately, as
+[SECURITY.md](SECURITY.md) explains.
+
+## Licence
+
+[MIT](LICENSE)
