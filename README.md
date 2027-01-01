@@ -11,7 +11,7 @@ Shared rules, fingerprints and result checks for Community Rush, with no runtime
 [![Stellar Testnet](https://img.shields.io/badge/Stellar-Testnet_only-7C5CFF.svg)](https://github.com/BOUNTIXX/bountixx-rush-contracts/blob/main/docs/TESTNET_RELEASE_2026-12-31.md)
 [![Telegram](https://img.shields.io/badge/Telegram-@cjstixx12-26A5E4.svg)](https://t.me/cjstixx12)
 
-<a href="https://github.com/BOUNTIXX/bountixx-app">App</a> · <a href="https://github.com/BOUNTIXX/bountixx-rush-contracts">Contracts</a> · <b>SDK</b> · <a href="https://github.com/BOUNTIXX/bountixx-rush-verifier">Verifier</a> · <a href="https://github.com/BOUNTIXX/bountixx-app/blob/main/docs/SUMMARY.md">Guide</a>
+<a href="https://github.com/BOUNTIXX/bountixx-app">App</a> · <a href="https://github.com/BOUNTIXX/bountixx-rush-contracts">Contracts</a> · <b>SDK</b> · <a href="https://github.com/BOUNTIXX/bountixx-rush-verifier">Verifier</a> · <a href="https://bountixx.github.io/bountixx-app/">Guide</a> · <a href="https://bountixx-app.vercel.app">Live site</a>
 
 </div>
 
