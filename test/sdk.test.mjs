@@ -39,6 +39,45 @@ test("manifest validation names the broken field", () => {
   }
 });
 
+test("manifest validation covers every field it checks", () => {
+  const badCases = [
+    ["an empty campaign id", { campaignId: "" }, "campaignId"],
+    ["a whitespace-only arena id", { arenaId: "  " }, "arenaId"],
+    ["an empty title", { title: "" }, "title"],
+    ["a whitespace-only scoring method", { scoringMethod: " " }, "scoringMethod"],
+    ["a rules version other than 1", { rulesVersion: 2 }, "rulesVersion"],
+    ["a start time that is not a date", { startsAt: "next week" }, "startsAt"],
+    ["an end time that is not a date", { endsAt: "whenever" }, "endsAt"],
+    ["an end time before the start time", { endsAt: "2026-11-30T00:00:00.000Z" }, "endsAt"],
+    ["an end time equal to the start time", { endsAt: manifest.startsAt }, "endsAt"],
+    ["a prize amount of zero", { prize: { ...manifest.prize, amount: "0.0" } }, "prize.amount"],
+    ["a prize amount with a leading plus", { prize: { ...manifest.prize, amount: "+25" } }, "prize.amount"],
+    ["a prize amount with a trailing dot", { prize: { ...manifest.prize, amount: "25." } }, "prize.amount"],
+    ["a missing reward asset", { prize: { ...manifest.prize, asset: "" } }, "prize"],
+    ["a whitespace-only reward asset", { prize: { ...manifest.prize, asset: " " } }, "prize"],
+  ];
+  for (const [name, change, field] of badCases) {
+    const issues = validateRushManifest({ ...manifest, ...change });
+    assert.deepEqual(issues.map((issue) => issue.field), [field], name);
+    assert.ok(issues[0].message.length > 0, name);
+  }
+
+  const goodCases = [
+    ["the example manifest", {}],
+    ["a fractional prize amount", { prize: { ...manifest.prize, amount: "0.5" } }],
+    ["a prize amount with cents", { prize: { ...manifest.prize, amount: "10.25" } }],
+    ["a different reward asset", { prize: { ...manifest.prize, asset: "USDC" } }],
+    ["a one-second campaign", { endsAt: "2026-12-01T00:00:01.000Z" }],
+  ];
+  for (const [name, change] of goodCases) {
+    assert.deepEqual(validateRushManifest({ ...manifest, ...change }), [], name);
+  }
+
+  // Several broken fields are all reported, not just the first.
+  const several = validateRushManifest({ ...manifest, title: "", rulesVersion: 2, endsAt: "whenever" });
+  assert.deepEqual(several.map((issue) => issue.field), ["title", "rulesVersion", "endsAt"]);
+});
+
 test("XLM amounts convert both ways without losing a stroop", () => {
   for (const [stroops, xlm] of [["0", "0"], ["1", "0.0000001"], ["15000000", "1.5"], ["250000000", "25"], ["9223372036854775807", "922337203685.4775807"]]) {
     assert.equal(stroopsToXlm(stroops), xlm);
