@@ -22,7 +22,7 @@ was really locked and paid on Stellar Testnet.
 It has no runtime dependencies, holds no keys, and runs in browsers, workers and
 Node 22 or newer.
 
-## Use it
+## Quick start
 
 It is not on npm yet. Clone it next to your project, build it, and add it as a local
 dependency:
